@@ -14,7 +14,8 @@ const ProductsList = () => {
 			animate={{ opacity: 1, y: 0 }}
 			transition={{ duration: 0.8 }}
 		>
-			<table className=' min-w-full divide-y divide-gray-700'>
+			<div className='overflow-x-auto'>
+				<table className='min-w-full divide-y divide-gray-700'>
 				<thead className='bg-gray-700'>
 					<tr>
 						<th
@@ -64,7 +65,9 @@ const ProductsList = () => {
 										/>
 									</div>
 									<div className='ml-4'>
-										<div className='text-sm font-medium text-white'>{product.name}</div>
+										<div className='max-w-[12rem] truncate text-sm font-medium text-white' title={product.name}>
+											{product.name}
+										</div>
 									</div>
 								</div>
 							</td>
@@ -95,7 +98,8 @@ const ProductsList = () => {
 						</tr>
 					))}
 				</tbody>
-			</table>
+				</table>
+			</div>
 		</motion.div>
 	);
 };
